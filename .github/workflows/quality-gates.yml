@@ -14,6 +14,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
 
+      - name: Secret scan (Gitleaks)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Set up Node.js
         uses: actions/setup-node@v6
         with:
@@ -29,19 +34,19 @@ jobs:
           npm ci
 
       - name: Snyk Open Source (SCA)
-        if: ${{ env.SNYK_TOKEN != '' }}
+        if: env.SNYK_TOKEN != ''
         run: |
           snyk test --all-projects --severity-threshold=high
         continue-on-error: true
 
       - name: Snyk IaC
-        if: ${{ env.SNYK_TOKEN != '' }}
+        if: env.SNYK_TOKEN != ''
         run: |
           snyk iac test terraform --severity-threshold=high
         continue-on-error: true
 
       - name: Snyk security check skipped
-        if: ${{ env.SNYK_TOKEN == '' }}
+        if: env.SNYK_TOKEN == ''
         run: |
           echo "::warning::SNYK_TOKEN is not set. Skipping Snyk security scans."
           echo "::notice::To enable security scanning, add SNYK_TOKEN to repository secrets."
@@ -95,7 +100,7 @@ jobs:
           echo "## 🎯 Quality Gates Results" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "### Security Scanning" >> $GITHUB_STEP_SUMMARY
-          if [ -n "${{ env.SNYK_TOKEN }}" ]; then
+          if [ -n "$SNYK_TOKEN" ]; then
             echo "- ✅ Snyk SCA: Checked CDK dependencies" >> $GITHUB_STEP_SUMMARY
             echo "- ✅ Snyk IaC: Scanned Terraform files" >> $GITHUB_STEP_SUMMARY
           else
