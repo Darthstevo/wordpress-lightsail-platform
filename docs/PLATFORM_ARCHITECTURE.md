@@ -5,6 +5,36 @@
 This document describes the **reference architecture** for a reusable WordPress runtime platform.
 The platform provisions and configures infrastructure; a separate application repository delivers site-specific artifacts.
 
+## End-to-end architecture flow
+
+```mermaid
+flowchart LR
+   R[Platform Repo] --> W[Provision + Configure Workflow]
+   W --> T[OpenTofu/Terraform]
+   W --> A[Ansible]
+   W --> O[Optional CDK Observability]
+
+   T --> T1[Compute + Network + DNS/TLS]
+   A --> A1[Runtime + Security Baseline]
+   O --> O1[Metrics + Alerts + Canary]
+
+   T1 --> P[WordPress Runtime Platform]
+   A1 --> P
+   O1 --> P
+
+   P --> S[Service Endpoint<br/>example.com]
+   P --> M[Operational Signals]
+
+   APP[Separate Application Repo] -. content/themes/plugins .-> S
+```
+
+## What this platform delivers
+
+- Provisioned AWS/Lightsail runtime foundation
+- Configured WordPress host runtime and baseline hardening
+- DNS/TLS integration for platform endpoint delivery
+- Optional observability and alerting capabilities
+
 ## Two-repository model
 
 ```

@@ -41,6 +41,53 @@ This repository is intentionally the **platform layer**. It should not be the lo
 - Site-specific configuration and deployment artifacts
 - Application release process
 
+## 🧭 How It Works (Visual)
+
+```mermaid
+flowchart TD
+    A[Platform Repo<br/>wordpress-lightsail-platform] --> B[GitHub Actions Pipelines]
+    B --> C[OpenTofu/Terraform<br/>Provision Infrastructure]
+    B --> D[Ansible<br/>Configure Runtime]
+    B --> E[CDK Optional<br/>Observability]
+
+    C --> C1[Lightsail Instance + Static IP]
+    C --> C2[Route53 Records + TLS Resources]
+    C --> C3[Optional Load Balancer]
+
+    D --> D1[Nginx + PHP + WordPress Runtime]
+    D --> D2[OS Hardening + Validation]
+
+    E --> E1[CloudWatch Dashboard]
+    E --> E2[Alarms + SNS Alerts]
+    E --> E3[Synthetic Canary]
+
+    C1 --> F[Delivered Platform]
+    C2 --> F
+    C3 --> F
+    D1 --> F
+    D2 --> F
+    E1 --> F
+    E2 --> F
+    E3 --> F
+
+    F --> G[Live WordPress Endpoint<br/>https://yourdomain.com]
+    F --> H[Operations Outputs<br/>Monitoring, Alerts, Recovery Inputs]
+
+    I[Separate App Repo<br/>themes/plugins/content] -. deploys artifacts .-> G
+```
+
+### Delivered by this repository
+
+- Infrastructure foundation (Lightsail, networking, DNS/TLS wiring)
+- Runtime platform (WordPress-ready Nginx/PHP host configuration)
+- Security baseline (SSH/UFW/updates/hardening defaults)
+- Optional operations layer (dashboards, alerts, synthetic checks)
+
+### Not delivered by this repository
+
+- Site-specific theme/plugin/content release pipeline
+- Editorial content workflow and application release lifecycle
+
 ## 🚀 Quick Start
 
 ### Prerequisites
