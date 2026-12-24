@@ -341,11 +341,11 @@ deploy_observability:
 
 ## Costs
 
-| Stack                    | Monthly Cost     | Notes                                  |
-| ------------------------ | ---------------- | -------------------------------------- |
-| MonitoringStack          | ~$3              | Dashboard only, no data charges        |
-| AlertsStack              | ~$1              | First 10 alarms free, $0.10 each after |
-| SyntheticMonitoringStack | ~$5-10           | Canary runs, S3 storage                |
+| Stack                    | Monthly Cost     | Notes                                   |
+| ------------------------ | ---------------- | --------------------------------------- |
+| MonitoringStack          | ~$3              | Dashboard only, no data charges         |
+| AlertsStack              | ~$1              | First 10 alarms free, $0.10 each after  |
+| SyntheticMonitoringStack | ~$5-10           | Canary runs, S3 storage                 |
 | **Total**                | **~$9-14/month** | Production-oriented observability layer |
 
 Compare to:
